@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration | Coffee Paradise</title>
+    <style>
+    body {
+        background-color: #ffffff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: auto; 
+        margin: 0;
+        padding: 20px 0; 
+        color: #333;
+        box-sizing: border-box;
+    }
+
+    .form-container {
+        background-color: #3e1a1a;
+        padding: 25px 35px; 
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(62, 26, 26, 0.2);
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+        margin: 10px; 
+    }
+
+    h2 {
+        color: #f39c12;
+        margin-top: 0;
+        margin-bottom: 15px; 
+        font-size: 24px;
+    }
+
+        .name-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .name-row input {
+            flex: 1;
+            margin: 0 !important; 
+        }
+
+        input[type="text"], 
+        input[type="email"], 
+        input[type="password"] {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #bbb;
+        }
+
+        input:focus {
+            border-color: #f39c12;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 30px;
+            background-color: #f39c12;
+            color: #3e1a1a;
+            font-weight: bold;
+            font-size: 16px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #ffffff;
+            color: #3e1a1a;
+            transform: scale(1.02);
+        }
+
+        .messages {
+            color: #ff9b9b;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .footer-link {
+            margin-top: 20px;
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-link:hover {
+            color: #f39c12;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Register</h2>
+        
+        <div class="messages">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="name-row">
+                <input type="text" name="first_name" placeholder="First Name" required>
+                <input type="text" name="last_name" placeholder="Last Name" required>
+            </div>
+
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password1" placeholder="Password" required>
+            <input type="password" name="password2" placeholder="Confirm Password" required>
+            
+            <input type="submit" value="Create Account">
+        </form>
+
+        <a href="/" class="footer-link">← Back to Coffee Paradise</a>
+    </div>
+    
+</body>
+</html>
